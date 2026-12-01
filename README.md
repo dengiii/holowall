@@ -6,6 +6,8 @@
 
 *The same frame seen from three head positions. On your monitor this changes smoothly as you move.*
 
+> **Early version (0.1).** The tracking and rendering work and are tested, but the wallpaper mode (drawing behind the desktop icons) is new and hasn't been tried on many Windows builds yet. If something looks off, run `holowall-console --windowed` and open an issue with your Windows version and `%APPDATA%\HoloWall\holowall.log`.
+
 > Tip: close one eye. With both eyes open, your stereo vision keeps telling your brain the screen is flat. With one eye closed, the illusion is very convincing.
 
 ## How it works
@@ -133,3 +135,7 @@ src/holowall/
 - Scene packs: space, aquarium, city diorama
 - Settings window instead of a JSON file
 - Lower power use: render only when your head moves
+
+## License
+
+[MIT](LICENSE). The face model (MediaPipe Face Landmarker, Apache 2.0) is downloaded from Google on first run and is not part of this repository.
