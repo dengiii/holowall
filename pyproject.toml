@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "holowall"
+description = "Head-tracked 3D wallpaper for Windows: your webcam follows your eyes and the desktop becomes a window into a 3D scene."
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = [
+    "numpy>=1.26",
+    "opencv-contrib-python>=4.9",
+    "mediapipe>=0.10.30",
+    "moderngl>=5.10",
+    "glfw>=2.7",
+    "trimesh>=4.0",
+    "pillow>=10.0",
+    "pystray>=0.19",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyinstaller>=6"]
+
+[project.gui-scripts]
+holowall = "holowall.app:main"
+
+[project.scripts]
+holowall-console = "holowall.app:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "holowall.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
